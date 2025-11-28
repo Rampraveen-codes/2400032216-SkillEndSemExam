@@ -1,0 +1,99 @@
+export default function Button({ text, bg }) {
+  return (
+    <button style={{ background: bg, padding: 10, border: "none" }}>
+      {text}
+    </button>
+  );
+}
+export default function Input({ placeholder }) {
+  return (
+    <input placeholder={placeholder} style={{ padding: 8 }} />
+  );
+}
+export default function Card({ title, content, bg }) {
+  return (
+    <div style={{ background: bg, padding: 10, margin: 10 }}>
+      <h3>{title}</h3>
+      <p>{content}</p>
+    </div>
+  );
+}
+import Button from "../components/Button";
+import Input from "../components/Input";
+import Card from "../components/Card";
+
+export default function Page1() {
+  return (
+    <>
+      <h2>Page 1</h2>
+      <Input placeholder="Username" />
+      <Button text="Login" bg="green" />
+      <Card title="Welcome" content="Page 1 card" bg="#ddd" />
+    </>
+  );
+}
+import Button from "../components/Button";
+import Input from "../components/Input";
+import Card from "../components/Card";
+
+export default function Page2() {
+  return (
+    <>
+      <h2>Page 2</h2>
+      <Button text="Add" bg="purple" />
+      <Input placeholder="Search..." />
+      <Card title="Stats" content="Data available" bg="#fcc" />
+    </>
+  );
+}
+import Page1 from "./pages/Page1";
+import Page2 from "./pages/Page2";
+
+export default function App() {
+  return (
+    <>
+      <Page1 />
+      <hr />
+      <Page2 />
+    </>
+  );
+}
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+{
+  "name": "my-ui-lib",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^5.0.0"
+  }
+}
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
